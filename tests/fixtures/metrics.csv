@@ -1,0 +1,5 @@
+N,Case,Target,Algorithm,Comparisons,Mean_us,Found
+100,First,12,Linear,1,0.3,True
+100,First,12,Binary,6,0.7,True
+100,Absent,-1,Linear,100,5,False
+100,Absent,-1,Binary,6,1,False

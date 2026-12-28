@@ -1,0 +1,29 @@
+name: Lab checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python main.py
+      - run: python -m unittest discover -v
+      - if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' || github.base_ref == 'main'
+        run: python main.py smoke
+      - name: Require the assigned module on each feature branch
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          case "$BRANCH" in
+            feature/dataset-erick) python check.py dataset ;;
+            feature/linear-isabel) python check.py linear_search ;;
+            feature/sorting-christian) python check.py merge_sort ;;
+            feature/binary-jerico) python check.py binary_search ;;
+          esac

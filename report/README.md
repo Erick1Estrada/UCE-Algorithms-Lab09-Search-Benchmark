@@ -1,0 +1,1 @@
+Erick assembles the institutional cover, introduction, objectives, theory, methods, implementation, 50-row results, sorting table, charts, nine interpretation answers, conclusions, APA 7 references and evidence in English. All four review the final PR.
